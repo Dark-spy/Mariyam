@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Happy Birthday 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- AURORA BACKGROUND -->
+  <div id="aurora">
+    <div class="aurora-layer al1"></div>
+    <div class="aurora-layer al2"></div>
+    <div class="aurora-layer al3"></div>
+  </div>
+
+  <!-- CANDLELIGHT VIGNETTE -->
+  <div id="candle-vignette"></div>
+
+  <!-- GLITTER CURSOR (desktop only) -->
+  <div class="cursor" id="cursor"></div>
+  <canvas id="glitter-canvas"></canvas>
+
+  <!-- BACKGROUND LAYERS -->
+  <div class="stars" id="stars"></div>
+  <canvas id="fw-canvas"></canvas>
+  <div id="petals"></div>
+  <div id="butterflies"></div>
+
+  <!-- RIBBON TRANSITION OVERLAY -->
+  <div id="ribbon-overlay">
+    <div class="ribbon-h"></div>
+    <div class="ribbon-v"></div>
+    <div class="ribbon-bow">🎀</div>
+  </div>
+
+  <!-- UI CONTROLS -->
+  <button id="music-btn">🎵 Play Song</button>
+  <div id="dots"></div>
+  <button id="next-btn" class="hidden">✦ Continue ✦</button>
+
+  <!-- ══════════ SLIDESHOW ══════════ -->
+  <div id="slideshow">
+
+    <!-- SLIDE 0: NAME ENTRY -->
+    <div class="slide active" id="slide-name">
+      <div class="name-card">
+        <h2 class="sci">Welcome 🌹</h2>
+        <p class="sci">Enter her name to personalise this surprise</p>
+        <input
+          class="name-input sci"
+          id="name-input"
+          type="text"
+          placeholder="Her beautiful name…"
+          maxlength="20"
+          autocomplete="off"
+        >
+        <br>
+        <button class="name-btn sci" id="name-btn">Open the Surprise ✨</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: ENVELOPE -->
+    <div class="slide" id="slide-envelope">
+      <div class="envelope sci" id="envelope-el">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-heart">💌</div>
+        </div>
+      </div>
+      <p class="env-hint sci">A surprise awaits</p>
+      <p class="env-sub sci">✦ Tap the envelope to begin ✦</p>
+    </div>
+
+    <!-- SLIDE 2: GREETING -->
+    <div class="slide" id="slide-greeting">
+      <h1 class="title-script sci">Happy Birthday</h1>
+      <div class="her-name-display sci" id="name-display">My Love</div>
+      <p class="subtitle sci">To the one who holds my heart</p>
+      <div class="heart-divider sci">♥</div>
+      <p class="tagline sci" id="typewriter-text"></p>
+    </div>
+
+    <!-- SLIDE 3: CONSTELLATION -->
+    <div class="slide" id="slide-constellation">
+      <canvas id="const-canvas"></canvas>
+      <h2 class="const-title sci">Written in the Stars</h2>
+      <p class="const-sub sci">The universe has your name in its sky, <span id="const-name">my love</span> ✨</p>
+    </div>
+
+    <!-- SLIDE 4: CAKE -->
+    <div class="slide" id="slide-cake">
+      <h2 class="section-title sci">Make a Wish 🎂</h2>
+      <div class="cake-wrapper sci">
+        <div class="candles">
+          <div class="candle" data-index="0">
+            <div class="smoke" id="smoke0"></div>
+            <div class="flame" id="flame0"></div>
+            <div class="candle-stick c1"></div>
+          </div>
+          <div class="candle" data-index="1">
+            <div class="smoke" id="smoke1"></div>
+            <div class="flame" id="flame1"></div>
+            <div class="candle-stick c2"></div>
+          </div>
+          <div class="candle" data-index="2">
+            <div class="smoke" id="smoke2"></div>
+            <div class="flame" id="flame2"></div>
+            <div class="candle-stick c3"></div>
+          </div>
+          <div class="candle" data-index="3">
+            <div class="smoke" id="smoke3"></div>
+            <div class="flame" id="flame3"></div>
+            <div class="candle-stick c4"></div>
+          </div>
+          <div class="candle" data-index="4">
+            <div class="smoke" id="smoke4"></div>
+            <div class="flame" id="flame4"></div>
+            <div class="candle-stick c5"></div>
+          </div>
+        </div>
+        <div class="tier">
+          <div class="tier-top">
+            <div class="drip" style="left:20%"></div>
+            <div class="drip" style="left:55%"></div>
+            <div class="drip" style="left:75%"></div>
+          </div>
+        </div>
+        <div class="tier">
+          <div class="tier-mid">
+            <div class="drip" style="left:15%"></div>
+            <div class="drip" style="left:42%"></div>
+            <div class="drip" style="left:68%"></div>
+            <div class="drip" style="left:83%"></div>
+          </div>
+        </div>
+        <div class="tier">
+          <div class="tier-bot">
+            <div class="drip" style="left:10%"></div>
+            <div class="drip" style="left:28%"></div>
+            <div class="drip" style="left:50%"></div>
+            <div class="drip" style="left:70%"></div>
+            <div class="drip" style="left:86%"></div>
+          </div>
+        </div>
+        <div class="plate"></div>
+      </div>
+      <p class="blow-hint sci">🎙️ <span>Blow your mic</span> or tap each candle!</p>
+      <p class="mic-status sci" id="mic-status">Microphone: waiting…</p>
+      <div class="confetti-msg" id="confetti-msg">Your wish is sent to the stars! ✨</div>
+    </div>
+
+    <!-- SLIDE 5: GIFT BOX -->
+    <div class="slide" id="slide-gift">
+      <h2 class="section-title sci">A Gift From My Heart 🎁</h2>
+      <div class="gift-wrap sci" id="gift-wrap">
+        <div class="gift-lid">
+          <div class="gift-bow">🎀</div>
+        </div>
+        <div class="gift-box">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+          <div class="gift-hearts">💖 💕 💗 💓 💖</div>
+        </div>
+      </div>
+      <p class="gift-hint sci" id="gift-hint">✦ Tap the gift box to open it ✦</p>
+      <p class="gift-msg sci" id="gift-msg"></p>
+    </div>
+
+    <!-- SLIDE 6: LANTERNS -->
+    <div class="slide" id="slide-lanterns">
+      <canvas id="lantern-canvas"></canvas>
+      <h2 class="lantern-title sci">Light a Lantern for You 🏮</h2>
+      <p class="lantern-sub sci">Every lantern carries a wish rising to the heavens just for you</p>
+      <button class="action-btn sci" id="release-btn">Release a Lantern 🏮</button>
+    </div>
+
+    <!-- SLIDE 7: REASONS -->
+    <div class="slide" id="slide-reasons">
+      <h2 class="section-title sci">Reasons I Adore <span id="reasons-name">You</span></h2>
+      <div class="reasons-grid" id="reasons-grid"></div>
+    </div>
+
+    <!-- SLIDE 8: SCRATCH CARD -->
+    <div class="slide" id="slide-scratch">
+      <h2 class="section-title sci" style="margin-bottom:1rem">A Secret Message 🤫</h2>
+      <p class="sci scratch-intro">Scratch to reveal what's hidden inside…</p>
+      <div class="scratch-wrap sci">
+        <div class="scratch-reveal">
+          <div class="scratch-msg">You are the most beautiful thing that ever happened to me 💖</div>
+        </div>
+        <canvas id="scratch-canvas" width="300" height="180"></canvas>
+      </div>
+      <p class="scratch-hint sci">👆 Scratch with your finger or mouse</p>
+      <p class="scratch-pct sci" id="scratch-pct">0% revealed</p>
+    </div>
+
+    <!-- SLIDE 9: LOVE LETTER -->
+    <div class="slide" id="slide-letter">
+      <div class="letter-card">
+        <span class="corner tl">✦</span>
+        <span class="corner tr">✦</span>
+        <span class="corner bl">✦</span>
+        <span class="corner br">✦</span>
+        <div class="letter-salutation sci">My Dearest <span id="letter-name">Love</span>,</div>
+        <div class="letter-body sci">
+          On this beautiful day that belongs entirely to you, I want you to know —
+          you are the <span class="hl">most extraordinary</span> person I have ever had the privilege of knowing.<br><br>
+          Your smile could outshine every star in tonight's sky. Your laughter is the melody
+          I never knew my heart was waiting for. Every moment near you feels like
+          <span class="hl">magic wrapped in warmth</span>.<br><br>
+          So today, on your birthday, I wish you everything your heart desires —
+          endless happiness, boundless love, and all the beauty you so freely give
+          reflected back to you a <span class="hl">thousand times over</span>.<br><br>
+          You deserve the whole universe. And I hope, one day, to be a small but
+          cherished part of yours. 🌹
+        </div>
+        <div class="letter-sign sci">With all my heart ♥</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: ROSE BOUQUET -->
+    <div class="slide" id="slide-bouquet">
+      <h2 class="section-title sci">A Bouquet Just For You 🌹</h2>
+      <p class="bouquet-sub sci">Each rose is a promise, each petal a whisper of love</p>
+      <canvas id="rose-canvas" class="sci"></canvas>
+      <div class="bouquet-msg sci">
+        <span id="bouquet-name-span">My Love</span>, you bloom more beautifully than any rose ever could 🌹
+      </div>
+    </div>
+
+    <!-- SLIDE 11: FINALE (MESSAGE IN A BOTTLE) -->
+    <div class="slide" id="slide-finale">
+      <canvas id="bottle-canvas"></canvas>
+      <div class="final-title sci">
+        Happy Birthday<br>
+        <span id="final-name-span" class="final-name-rose">My Love</span> 💖
+      </div>
+      <p class="final-sub sci" id="final-name-sub">The sky, the sea, and every star — all for you</p>
+      <button class="song-btn sci" id="song-btn">🎵 Play Happy Birthday Song</button>
+    </div>
+
+  </div><!-- /slideshow -->
+
+  <script src="script.js"></script>
+</body>
+</html>
